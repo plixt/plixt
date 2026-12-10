@@ -1,0 +1,3 @@
+title = "Plixt docs"
+description = "The reference for Plixt: one base URL and one key for every model — the OpenAI and Anthropic surfaces, the catalog and its rates, the clients, and what a failure means."
+base_url = "https://docs.plixt.ai"

@@ -1,0 +1,43 @@
+---
+title: Model aliases
+summary: A claude-* name is an alias onto a real catalog model, and the response reports the weight that actually answered.
+updatedAt: 2026-12-10
+order: 2
+---
+
+A tool that only offers Claude model names still works: a `claude-*` name is
+accepted and routed to a real catalog model. Nothing else is different — the
+same key, the same balance, the same rates.
+
+## What a name resolves to
+
+| What you send | What runs |
+|---|---|
+| an id from [the catalog](/models/catalog/) | that model, exactly |
+| any `claude-*` name | the alias target |
+
+The alias target is `PLIXT_CLAUDE_ALIAS` when that variable names a model in
+the catalog. Otherwise it is the cheapest model per token in the catalog — so
+an alias can never route a request onto the most expensive weight we serve.
+
+## The response names the real model
+
+```
+{"type": "message", "model": "deepseek-v4.1-flash", …}
+```
+
+A client that shows `model` shows the weight that answered, never a name we did
+not run. If a tool requires a Claude-shaped name back, the name it sent is the
+one it configured; the answer's `model` is the truth.
+
+:::callout{tone=info}
+To pin exactly one weight, send its catalog id. An alias is a convenience for a
+client that cannot be configured with a model id at all — a tool with a fixed
+list of names, or a default that must resolve to something cheap.
+:::
+
+## What an unknown name is
+
+A name that is neither a catalog id nor a `claude-*` alias is a `404` with
+`not_found_error`. The proxy does not guess a model for a name it does not
+know, because a guess is a bill the caller did not choose.
