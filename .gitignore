@@ -1,0 +1,14 @@
+target/
+*.db
+*.db-wal
+*.db-shm
+.env
+plixt-gate-logs/
+
+__pycache__/
+*.pyc
+
+# The release signing key's private half is a repository secret, never a file
+# that can be committed: this names the path its generation writes.
+plixt-release.pem
+*.pem
